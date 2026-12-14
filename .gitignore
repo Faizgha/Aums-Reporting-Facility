@@ -1,0 +1,6 @@
+# uploads from local testing stay off GitHub
+report/image/*
+!report/image/nodata.png
+user-img/*
+!user-img/profile.jpg
+!user-img/background2.jpg
