@@ -2,6 +2,7 @@
 session_start();
 error_reporting(0);
 include "config.php";
+require_once __DIR__ . "/../lib/status-history.php";
 
 if(isset($_POST['submit'])) {
     $id=$_SESSION['login'];
@@ -20,6 +21,9 @@ if(isset($_POST['submit'])) {
     if(empty($imagereport)) {
         $newImageName = "nodata.png";
         $query=mysqli_query($con, "insert into report(id,userid,name,email,phoneno,location,building,details,imagereport,regdate)values('$id','$userid','$name','$email','$phoneno','$location','$building','$details','$newImageName','$date')");
+        if ($query) {
+            log_status_change($con, mysqli_insert_id($con), null, 'not processed yet', $userid);
+        }
         $sql=mysqli_query($con, "select reportid from report  order by reportid desc limit 1");
         while($row=mysqli_fetch_array($sql))
         {
@@ -37,6 +41,9 @@ if(isset($_POST['submit'])) {
     
     move_uploaded_file($_FILES["imagereport"]["tmp_name"],"/xampp/htdocs/aums/report/image/".$newImageName);
     $query=mysqli_query($con, "insert into report(id,userid,name,email,phoneno,location,building,details,imagereport,regdate)values('$id','$userid','$name','$email','$phoneno','$location','$building','$details','$newImageName','$date')");
+    if ($query) {
+        log_status_change($con, mysqli_insert_id($con), null, 'not processed yet', $userid);
+    }
 
     $sql=mysqli_query($con, "select reportid from report  order by reportid desc limit 1");
     while($row=mysqli_fetch_array($sql))
