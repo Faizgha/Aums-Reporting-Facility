@@ -1,5 +1,5 @@
 <?php 
-include "config.php";
+include __DIR__ . '/../config.php';
 
 $bj=mysqli_query($con, "UPDATE linechart SET report = (SELECT COUNT(MONTH(regdate)) FROM report WHERE MONTH(regdate) = '1') WHERE id = '1'");
 $b1=mysqli_query($con, "UPDATE linechart SET fixed = (SELECT COUNT(MONTH(successdate)) FROM report WHERE MONTH(successdate) = '1') WHERE id = '1'");

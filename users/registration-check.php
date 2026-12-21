@@ -1,6 +1,6 @@
 <?php 
 session_start(); 
-include "config.php";
+include __DIR__ . '/../config.php';
 
 if (isset($_POST['name']) && isset($_POST['email'])
     && isset($_POST['phoneno']) && isset($_POST['password']) && isset($_POST['confirmpassword'])) {
