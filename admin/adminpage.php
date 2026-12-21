@@ -1,6 +1,6 @@
 <?php 
 include __DIR__ . '/../config.php';
-include "status.php";
+include __DIR__ . '/../users/status.php';
 include __DIR__ . '/../linechart/linechart.php';
 ?>
 
