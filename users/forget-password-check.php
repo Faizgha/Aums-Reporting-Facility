@@ -4,54 +4,34 @@ include "config.php";
 
 if (isset($_POST['email']) && isset($_POST['newpassword']) && isset($_POST['confirmpassword'])) {
 
-	function validate($data){
-       $data = trim($data);
-	   $data = stripslashes($data);
-	   $data = htmlspecialchars($data);
-	   return $data;
+	require_once __DIR__ . '/../lib/validation.php';
+
+	$form = '/aums/users/forget-password.php';
+	$email = post_text('email');
+	$pass = post_text('newpassword');
+	$confirmpass = post_text('confirmpassword');
+
+	$error = check_email($email) ?? check_password($pass, $confirmpass);
+	if ($error !== null) {
+		back_with_error($form, $error);
 	}
 
-	$email = validate($_POST['email']);
-	$pass = validate($_POST['newpassword']);
-    $confirmpass = validate($_POST['confirmpassword']);
-
-	if (empty($email)) {
-		header("Location: /aums/users/forget-password.php?error=EMAIL IS REQUIRED");
-	    exit();
-	}else if(empty($pass)){
-        header("Location: /aums/users/forget-password.php?error=PASSWORD IS REQUIRED");
-	    exit();
-    }else if(empty($confirmpass)){
-        header("Location: /aums/users/forget-password.php?error=CONFIRM PASSWORD IS REQUIRED");
-	    exit();
-    }else if($pass !== $confirmpass){
-            header("Location: /aums/users/forget-password.php?error=THE CONFIRMATION PASSWORD DOESN'T MATCH&$user_data");
-            exit();
-	}else{
-        $pass = md5($pass);
-
-		$sql = "SELECT * FROM users WHERE email='$email'";
-		$result = mysqli_query($con, $sql);
-
-		if (mysqli_num_rows($result) === 1) {
-			$row = mysqli_fetch_assoc($result);
-            if ($row['email'] === $email) {
-				$_SESSION['email'] = $row['email'];
-				date_default_timezone_set('Asia/Kuching');
-				$date = date('H:i:s d-m-Y');
-				$log = mysqli_query($con, "update users set password = '$pass' WHERE email = '".$_SESSION['email']."'");
-            	header("Location: /aums/users/login.php?success=PASSWORD UPDATED");
-		        exit();
-            }else{
-				header("Location: /aums/users/forget-password.php?error=INCORRECT EMAIL");
-		        exit();
-			}
-		}else{
-			header("Location: /aums/users/forget-password.php?error=INCORRECT EMAIL");
-	        exit();
-		}
+	$stmt = mysqli_prepare($con, "SELECT id FROM users WHERE email = ?");
+	mysqli_stmt_bind_param($stmt, 's', $email);
+	mysqli_stmt_execute($stmt);
+	mysqli_stmt_store_result($stmt);
+	if (mysqli_stmt_num_rows($stmt) !== 1) {
+		back_with_error($form, 'INCORRECT EMAIL');
 	}
-	
+
+	// must match how login-check.php prepares the password before md5()
+	$hash = md5(htmlspecialchars(stripslashes($pass)));
+	$stmt = mysqli_prepare($con, "UPDATE users SET password = ? WHERE email = ?");
+	mysqli_stmt_bind_param($stmt, 'ss', $hash, $email);
+	mysqli_stmt_execute($stmt);
+	header("Location: /aums/users/login.php?success=PASSWORD UPDATED");
+	exit();
+
 }else{
 	header("Location: /aums/users/forget-password.php");
 	exit();

@@ -5,11 +5,12 @@
             AUMS | Forget Password
         </title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
         <link rel="stylesheet" type="text/css" href="/aums/users/login.css">
     </head>
 
-    <body>
+    <body class="cr03-form">
       <div class="top">
         <div class="logo">
           <a href="/aums/users/login.php"><i class="fa-solid fa-arrow-left" style="font-size:50px;color:rgba(0,0,0,0.6);"></i></a>
@@ -22,22 +23,22 @@
               <form action="/aums/users/forget-password-check.php" method="post">
 
                 <?php if (isset($_GET['error'])) { ?>
-     		          <p class="error" style="color:rgb(255,80,80);text-align:center;font-weight:600;"><?php echo $_GET['error']; ?></p>
+     		          <p class="error" style="color:rgb(255,80,80);text-align:center;font-weight:600;"><?php echo htmlspecialchars($_GET['error']); ?></p>
      	          <?php } ?>
 
                 <div class="input-box">
                   <label>EMAIL</label><br>
-                  <input type="email" name="email"> 
+                  <input type="email" name="email" required maxlength="100"> 
                 </div>
 
                 <div class="input-box">
                   <label>NEW PASSWORD</label><br>
-                  <input type="password" name="newpassword">
+                  <input type="password" name="newpassword" required minlength="8" maxlength="64" data-password autocomplete="new-password" pattern="(?=.*[A-Za-z])(?=.*[0-9]).*" title="8 to 64 characters with letters and numbers">
                 </div>
 
                 <div class="input-box">
                   <label>CONFIRM PASSWORD</label><br>
-                  <input type="password" name="confirmpassword">
+                  <input type="password" name="confirmpassword" required minlength="8" maxlength="64" data-confirm autocomplete="new-password">
                 </div>
 
                 <button type="submit" class="btn">SUBMIT</button>
@@ -156,4 +157,6 @@ body .top{
   color: black;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
+<script src="/aums/js/form-validation.js"></script>
 </html>

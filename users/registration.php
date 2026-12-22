@@ -1,3 +1,8 @@
+<?php
+session_start();
+require_once __DIR__ . '/../lib/validation.php';
+$old = take_old_input();
+?>
 <!DOCTYPE html>
 <html>
   <head>
@@ -5,11 +10,12 @@
       UMS | User Registration
     </title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" type="text/css" href="register.css">
     </head>
 
-    <body>  
+    <body class="cr03-form">  
     <div class="top">
         <div class="logo">
           <a href="/aums/home.php"><img src="/aums/img/ums.png" width="60px"></a>
@@ -25,19 +31,13 @@
         <h2>REGISTRATION</h2>
           <form action="/aums/users/registration-check.php" method="post">
             <?php if (isset($_GET['error'])) { ?>
-     		      <p class="error" style="text-align:center;color:rgb(255,80,80);font-weight:600;"><?php echo $_GET['error']; ?></p>
+     		      <p class="error" style="text-align:center;color:rgb(255,80,80);font-weight:600;"><?php echo htmlspecialchars($_GET['error']); ?></p>
      	      <?php } ?>
 
             <div class="input-box">
               <label>FULL NAME</label>
-              <?php if (isset($_GET['name'])) { ?>
-                <input type="text" 
-                      name="name"
-                      value="<?php echo $_GET['name']; ?>">
-              <?php }else{ ?>
-                <input type="text" 
-                      name="name">
-              <?php }?>
+              <input type="text" name="name" required minlength="2" maxlength="100"
+                      value="<?php echo htmlspecialchars($old['name'] ?? ''); ?>">
               <span class="icon">
                 <i class="fa-solid fa-user"></i>
               </span>
@@ -45,14 +45,8 @@
 
             <div class="input-box">
             <label>EMAIL</label>
-            <?php if (isset($_GET['email'])) { ?>
-                <input type="email" 
-                      name="email" 
-                      value="<?php echo $_GET['email']; ?>">
-            <?php }else{ ?>
-                <input type="email" 
-                      name="email">
-            <?php }?>
+            <input type="email" name="email" required maxlength="100"
+                      value="<?php echo htmlspecialchars($old['email'] ?? ''); ?>">
               <span class="icon">
                 <i class="fa-solid fa-envelope"></i>
               </span> 
@@ -60,14 +54,8 @@
 
             <div class="input-box">
             <label>PHONE NUMBER</label>
-            <?php if (isset($_GET['phoneno'])) { ?>
-               <input type="text" 
-                      name="phoneno"
-                      value="<?php echo $_GET['phoneno']; ?>">
-            <?php }else{ ?>
-               <input type="text" 
-                      name="phoneno">
-            <?php }?>
+            <input type="tel" name="phoneno" required maxlength="15" pattern="\+?[0-9][0-9 \-]{7,13}[0-9]" title="9 to 12 digits, for example 012-345 6789"
+                      value="<?php echo htmlspecialchars($old['phoneno'] ?? ''); ?>">
               <span class="icon">
                 <i class="fa-solid fa-phone"></i>
               </span>
@@ -75,7 +63,7 @@
 
             <div class="input-box">
             <label>PASSWORD</label>
-            <input type="password" name="password">
+            <input type="password" name="password" required minlength="8" maxlength="64" data-password autocomplete="new-password" pattern="(?=.*[A-Za-z])(?=.*[0-9]).*" title="8 to 64 characters with letters and numbers">
               <span class="icon">
                 <i class="fa-solid fa-lock"></i>
               </span>
@@ -83,7 +71,7 @@
 
             <div class="input-box">
             <label>CONFIRM PASSWORD</label>
-            <input type="password" name="confirmpassword">
+            <input type="password" name="confirmpassword" required minlength="8" maxlength="64" data-confirm autocomplete="new-password">
               <span class="icon">
                 <i class="fa-solid fa-lock"></i>
               </span>
@@ -228,4 +216,6 @@ body .top{
   color:black;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
+<script src="/aums/js/form-validation.js"></script>
 </html>

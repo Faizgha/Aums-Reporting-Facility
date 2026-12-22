@@ -2,10 +2,14 @@
 session_start();
 include "config.php";
 if(isset($_GET['update'])){
-$reportid=$_GET['update'];
+$reportid=(int) $_GET['update'];
 $sql="SELECT * FROM report WHERE reportid=$reportid";
 $result=mysqli_query($con,$sql);
 $row=mysqli_fetch_assoc($result);
+if (!$row) {
+    header("Location: /aums/users/recent-report.php?error=REPORT NOT FOUND");
+    exit();
+}
 $_SESSION['reportid'] = $row['reportid'];
 $_SESSION['imagereport'] = $row['imagereport'];
 $name=$row['name'];
@@ -16,13 +20,30 @@ $building=$row['building'];
 $details=$row['details'];
 
 }else if(isset($_POST['submit']) && isset($_SESSION['reportid'])) {
-    $name=$_POST['name'];
-    $email=$_POST['email'];
-    $phoneno=$_POST['phoneno'];
-    $location=$_POST['location'];
-    $building=$_POST['building'];
-    $details=$_POST['details'];
-    $imagereport=$_FILES["imagereport"]["name"];
+    require_once __DIR__ . '/../lib/validation.php';
+    $name=post_text('name');
+    $email=post_text('email');
+    $phoneno=post_text('phoneno');
+    $location=post_text('location');
+    $building=post_text('building');
+    $details=post_text('details');
+    $image=$_FILES['imagereport'] ?? null;
+    $formPage='/aums/users/update-report.php?update=' . (int) $_SESSION['reportid'];
+
+    // CR-03: same checks as a new report
+    $error = check_name($name)
+        ?? check_email($email)
+        ?? check_phone($phoneno)
+        ?? check_report_fields($location, $building, $details)
+        ?? check_image($image);
+    if ($error !== null) {
+        back_with_error($formPage, $error);
+    }
+    $imagereport = $image['name'];
+
+    $name = mysqli_real_escape_string($con, clean_text($name));
+    $location = mysqli_real_escape_string($con, clean_text($location));
+    $details = mysqli_real_escape_string($con, clean_text($details));
 
     date_default_timezone_set('Asia/Kuching');
     $date = date('Y-m-d H:i:s');
@@ -33,19 +54,17 @@ $details=$row['details'];
       exit();
     }else{
 
-    $validImageExtension = ['jpg', 'jpeg', 'png'];
-    $imageExtension = explode('.', $imagereport);
-    $imageExtension = strtolower(end($imageExtension));
-    $newImageName = $name. " " . date("d.m.Y") . " - " . date("h.i A").'.' . $imageExtension;
-    
-    move_uploaded_file($_FILES["imagereport"]["tmp_name"],"/xampp/htdocs/aums/report/image/".$newImageName);
+    $newImageName = save_image($image);
+    if ($newImageName === null) {
+        back_with_error($formPage, 'THE IMAGE COULD NOT BE SAVED, PLEASE TRY AGAIN');
+    }
     $sql="UPDATE report SET name = '$name',email = '$email',phoneno = '$phoneno',location = '$location',building = '$building',details = '$details',imagereport = '$newImageName',lastupdate = '$date' WHERE reportid='".$_SESSION['reportid']."'";
     $result=mysqli_query($con,$sql);
     header("Location: /aums/users/success-update-report.php?success=SUCCESSFUL UPDATED");
     exit();
     }
 }else{
-    header("Location: /aums/users/update-report.php?error=Unknown error");
+    header("Location: /aums/users/recent-report.php?error=NO REPORT WAS SELECTED OR THE IMAGE WAS TOO LARGE");
     exit();
 }?>
 
@@ -55,10 +74,12 @@ $details=$row['details'];
         <title>
             AUMS | Update Reporting
         </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
 
-    <body>
+    <body class="cr03-form">
     <div class="top">
         <div class="logo">
           <a href="/aums/frontpage.php"><img src="/aums/img/ums.png" width="60px"></a>
@@ -73,14 +94,14 @@ $details=$row['details'];
           <form action="/aums/users/update-report.php" method="post" enctype="multipart/form-data">
 
             <?php if (isset($_GET['error'])) { ?>
-     		      <p class="error"><?php echo $_GET['error']; ?></p>
+     		      <p class="error"><?php echo htmlspecialchars($_GET['error']); ?></p>
      	      <?php } ?>
 
             <div class="userinfo">
             <div style="display:flex;margin-top:2rem;">
             <div class="input-box">
               <label>NAME</label>
-              <input type="text" name="name" value="<?php echo $name; ?>" required>
+              <input type="text" name="name" value="<?php echo $name; ?>" required minlength="2" maxlength="100">
             </div>
             <div class="input-box">
               <label>EMAIL</label>
@@ -89,7 +110,7 @@ $details=$row['details'];
             </div>
             <div class="input-box" style="margin-top:1rem;">
               <label>PHONE NUMBER</label>
-              <input type="text" name="phoneno" value="<?php echo $phoneno; ?>" required>
+              <input type="tel" name="phoneno" value="<?php echo $phoneno; ?>" required maxlength="15" pattern="\+?[0-9][0-9 \-]{7,13}[0-9]" title="9 to 12 digits, for example 012-345 6789">
             </div>
             </div>
 
@@ -97,23 +118,23 @@ $details=$row['details'];
             <div style="display:flex;padding-top:2rem;margin-bottom:1rem;">
             <div class="input-box">
               <label>LOCATION</label>
-             <input type="text" name="location" value="<?php echo $location; ?>" required>
+             <input type="text" name="location" value="<?php echo $location; ?>" required maxlength="100">
             </div>
             <div class="input-box">
               <label class="">BUILDING</label>
               <select name="building" class="form-control" style="border:2px solid lightskyblue;height:1.4rem;width:10rem;text-align:center;">
-                <option value="PPST">PPST</option>
-                <option value="ANNEX">ANNEX</option>
+                <option value="PPST"<?php echo $building === 'PPST' ? ' selected' : ''; ?>>PPST</option>
+                <option value="ANNEX"<?php echo $building === 'ANNEX' ? ' selected' : ''; ?>>ANNEX</option>
               </select> 
             </div>
             </div>
-            <div class="input-box" style="matgin-top:1rem;">
+            <div class="input-box" style="margin-top:1rem;">
             <label>DETAILS</label><br>
-               <textarea name="details" cols="64" rows="3" style="padding-left:0.5rem;margin-bottom:1rem;border:2px solid lightskyblue;font-size:1.2rem;"><?php echo $details; ?></textarea>
+               <textarea name="details" cols="64" rows="3" required maxlength="1000" style="padding-left:0.5rem;margin-bottom:1rem;border:2px solid lightskyblue;font-size:1.2rem;"><?php echo $details; ?></textarea>
             </div>
             <div class="input-box">
             <label>CHANGE IMAGE (if need)</label>
-               <input type="file" name="imagereport" accept=".jpg, .jpeg, .png" style="border:2px solid dodgerblue;height:1.5rem;font-size:14px;width:19rem;">
+               <input type="file" name="imagereport" accept="image/jpeg,image/png" style="border:2px solid dodgerblue;height:1.5rem;font-size:14px;width:19rem;">
             </div>
             <div class="btn">
             <button type="submit" name="submit" class="btn">Submit</button>
@@ -216,4 +237,6 @@ button{
   font-size: 1.1rem;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
+<script src="/aums/js/form-validation.js"></script>
 </html>
