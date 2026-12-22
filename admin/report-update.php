@@ -10,9 +10,10 @@ include "config.php";
             AUMS | Update Report
         </title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
-<body>
+<body class="cr03-admin">
 <div class="left">
         <a href="/aums/admin/manage-report.php"><i class="fa-solid fa-arrow-left" style="color:gray;font-size:3rem;margin-top:5rem;margin-bottom:12rem;"></i></a>
         <li style="background:aliceblue;border-bottom:3px solid lightskyblue;border-left:3px solid lightskyblue;border-top:3px solid lightskyblue;border-right:3px solid transparent;"><a href="#">Manage Report</a></li>
@@ -177,4 +178,5 @@ button{
     border-radius:20px;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
 </html>

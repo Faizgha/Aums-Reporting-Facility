@@ -9,9 +9,10 @@ include "config.php";
             AUMS | Manage Report
         </title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
-<body>
+<body class="cr03-admin">
     <div class=left>
         <h2>ADMIN</h2>
         <li><a href="/aums/admin/adminpage.php">Dashboard</a></li>
@@ -168,4 +169,5 @@ button a{
     border-radius:20px;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
 </html>

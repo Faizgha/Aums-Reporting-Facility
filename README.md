@@ -34,7 +34,7 @@ The system was first built in 2023 by Ahmad Faiz and Ervin. It is now the baseli
 - Update the admin profile
 - Add another administrator
 
-> **Known issue:** Student registration does not work in this version (`users/registration-check.php` has a syntax error). Use a test account below.
+> **Form rules (CR-03):** passwords need 8-64 characters with letters and numbers, phone numbers need 9-12 digits, and photos must be JPG or PNG up to 5 MB.
 >
 > This is a learning project and is not secure enough for production use. Run it locally only.
 
