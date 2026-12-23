@@ -1,0 +1,214 @@
+/*
+ * CR-03: responsive layout for the student forms, the student dashboard and
+ * the admin dashboard. Each page keeps its original <style> block for wide
+ * screens; this file is loaded after it and adapts the page to its width.
+ *
+ * Breakpoints: 1600px laptop, 1200px tablet, 600px phone.
+ * !important is used only where the page sets the size in a style="" attribute.
+ */
+
+/* ---------- all widths: room for error messages and long content ---------- */
+.cr03-form .error {
+  color: rgb(255, 80, 80);
+  font-weight: 600;
+  text-align: center;
+  padding: 0.5rem 1rem;
+}
+.cr03-form .wrapper,
+.cr03-form .box {
+  height: auto;
+  min-height: 45rem;
+}
+.cr03-form .register-box,
+.cr03-form .login-box {
+  height: auto;
+  padding: 2rem 0;
+}
+.cr03-form .reporting-box,
+.cr03-form .report {
+  height: auto;
+}
+.cr03-form .report {
+  padding-bottom: 1rem;
+}
+
+/* ---------- laptop: the original pages are wider than 1600px ---------- */
+@media (max-width: 1600px) {
+  /* admin */
+  .cr03-admin .left { width: 16rem; flex-shrink: 0; }
+  .cr03-admin .left li { width: 100%; box-sizing: border-box; }
+  .cr03-admin .left li a { box-sizing: border-box; }
+  .cr03-admin .dashboard { min-width: 0; overflow: auto; }
+  .cr03-admin .dashboard > .info:only-child {
+    width: auto;
+    height: auto;
+    margin: 2rem;
+    padding: 0 1rem;
+    align-items: flex-start;
+  }
+  .cr03-admin .info:not(:only-child),
+  .cr03-admin .right { width: 48%; }
+  .cr03-admin .piechart { width: 92%; }
+  .cr03-admin #piechart { width: 100% !important; margin-left: 0 !important; }
+  .cr03-admin .bottom { overflow: hidden; }
+  .cr03-admin .highcharts-figure { width: 100%; min-width: 0; }
+  .cr03-admin #container { width: 100% !important; }
+  .cr03-admin .image img { width: 15rem; }
+  .cr03-admin .inrep { width: 20rem; }
+  .cr03-admin td button a { display: inline-block; white-space: nowrap; font-size: 1rem; }
+
+  /* student */
+  .cr03-account { height: auto; min-height: 100vh; margin: 0; }
+  .cr03-account .profile-box { width: 96vw; }
+  .cr03-account .header { width: 100%; box-sizing: border-box; }
+  .cr03-account .header .log-icon { padding-left: 0; margin-left: 0; justify-content: flex-end; }
+  .cr03-account .wrapper { width: 100%; }
+  .cr03-account .left { flex-shrink: 0; }
+  .cr03-account .reporting-box { flex: 1; min-width: 0; width: auto; }
+  .cr03-account .reporting-box h2 { width: auto; }
+  .cr03-account .all-info { gap: 1rem; padding: 0 1rem; }
+  .cr03-account .pro-info,
+  .cr03-account .side { flex: 1; min-width: 0; width: auto; margin: 0; }
+  .cr03-account .pro-info { align-items: safe center; }
+  .cr03-account .pro-info .input-box { display: flex; flex-direction: column; margin-top: 1rem; }
+  .cr03-account .pro-info .input-box input { order: 2; margin-left: 0; max-width: 100%; }
+  .cr03-account .pro-info .input-box label { position: static; transform: none; }
+  .cr03-account .pro-info .btn { margin-left: 0; margin-top: 2rem; }
+  .cr03-account .prev-rep { overflow: auto; }
+
+  /* report history */
+  .cr03-history .box { width: 96%; justify-content: safe center; }
+}
+
+/* ---------- tablet: one column, page scrolls normally ---------- */
+@media (max-width: 1200px) {
+  .cr03-admin { flex-direction: column; overflow: auto; }
+  .cr03-admin .left {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  .cr03-admin .left h2 { width: 100%; margin: 0; text-align: center; font-size: 1.6rem; }
+  .cr03-admin .left i { margin: 0 !important; }
+  .cr03-admin .left li {
+    width: auto;
+    height: auto;
+    border: 2px solid lightskyblue !important;
+    border-radius: 8px;
+  }
+  .cr03-admin .left li.logout { border-color: transparent !important; }
+  .cr03-admin .left li a { font-size: 1.1rem; padding: 0.6rem 1rem; }
+  .cr03-admin .dashboard {
+    height: auto;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+  }
+  .cr03-admin .dashboard > .info:only-child { margin: 0 1rem; overflow: auto; }
+  .cr03-admin .info:not(:only-child),
+  .cr03-admin .right { width: 92%; height: auto; gap: 1.5rem; }
+  .cr03-admin .top { height: auto; padding-bottom: 1rem; }
+
+  .cr03-account { display: block; }
+  .cr03-account .profile-box { width: 100%; height: auto; min-height: 100vh; border-radius: 0; }
+  .cr03-account .header,
+  .cr03-account .left { border-radius: 0; }
+  .cr03-account .wrapper { flex-direction: column; }
+  .cr03-account .left {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+  .cr03-account .left .pro-box,
+  .cr03-account .left > br { display: none; }
+  .cr03-account .left .li { flex-direction: row; gap: 0.5rem; }
+  .cr03-account .left li { width: auto; border: 2px solid lightskyblue; border-radius: 8px; }
+  .cr03-account .left li a { padding: 4px 16px; }
+  .cr03-account .reporting-box { width: 100%; height: auto; border: none; padding-bottom: 1.5rem; }
+  .cr03-account .reporting-box h2 { margin-left: 1rem; }
+  .cr03-account .all-info { flex-direction: column; }
+  .cr03-account .pro-info,
+  .cr03-account .side { flex: none; height: auto; padding-bottom: 1.5rem; }
+  .cr03-account .prev-rep { height: auto; padding-bottom: 1rem; }
+  .cr03-account .side .status { display: none; }
+
+  .cr03-form .reporting-box { width: 92%; }
+  .cr03-history { height: auto; overflow: auto; }
+  .cr03-history .bo { height: auto; margin-bottom: 1rem; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 600px) {
+  .cr03-form .top,
+  .cr03-history .top { margin-top: 1rem; padding: 0 1rem; }
+  .cr03-form .logo,
+  .cr03-history .top .logo { margin-left: 0; }
+  .cr03-form .logo img,
+  .cr03-history .logo img { width: 40px; }
+  .cr03-form .logo h1,
+  .cr03-history .logo h1 { font-size: 1rem; margin-left: 0.6rem !important; }
+  .cr03-form .icon-close,
+  .cr03-form .icon-close a,
+  .cr03-history .icon-close,
+  .cr03-history .icon-close a { margin-right: 0; font-size: 32px; }
+
+  /* registration, login and password reset */
+  .cr03-form { padding-top: 0; height: auto; min-height: 100vh; }
+  .cr03-form .wrapper,
+  .cr03-form .box { min-height: 0; padding: 1.5rem 0; }
+  .cr03-form .wrapper .register-box,
+  .cr03-form .wrapper .login-box,
+  .cr03-form .wrapper .admin-box.active { width: 92%; }
+  .cr03-form .wrapper form { width: 100%; padding: 0 1rem; box-sizing: border-box; }
+  .cr03-form .wrapper .input-box { width: 100%; position: relative; }
+  .cr03-form .wrapper .input-box .icon { right: 10px; transform: none; }
+
+  /* report forms */
+  .cr03-form .reporting-box { width: 94%; }
+  .cr03-form .reporting-box h2 { font-size: 1.4rem !important; }
+  .cr03-form .userinfo { height: auto; padding-bottom: 1rem; }
+  .cr03-form .userinfo > div:first-of-type,
+  .cr03-form .report > div:first-of-type { flex-direction: column; gap: 0.8rem; margin-top: 0 !important; padding-top: 1rem !important; }
+  .cr03-form .reporting-box .input-box { margin: 0 1rem; }
+  .cr03-form .reporting-box .input-box + .btn { margin-top: 1rem; }
+  .cr03-form .userinfo > .input-box { margin-top: 0.8rem !important; }
+  .cr03-form .reporting-box input,
+  .cr03-form .reporting-box select,
+  .cr03-form .reporting-box textarea {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 44px;
+    box-sizing: border-box;
+    font-size: 16px !important; /* smaller text makes iPhones zoom in */
+  }
+  .cr03-form .reporting-box input[type="file"] { padding: 8px; background: white; }
+  .cr03-form .reporting-box button { min-height: 44px; }
+
+  /* dashboards */
+  .cr03-admin .piechart { height: auto; }
+  .cr03-admin #piechart { height: 18rem !important; }
+  .cr03-admin .info-box { gap: 0.4rem; height: auto; padding-bottom: 1rem; flex-wrap: wrap; }
+  .cr03-admin .infobox { height: 10rem; } /* no hover on a phone: always show the label */
+  .cr03-admin .infobox p { color: black; }
+  .cr03-admin .atas { padding: 0 1rem; align-items: center; gap: 0.5rem; }
+  .cr03-admin .atas h2 { font-size: 1.1rem; }
+  .cr03-admin .bawah { flex-direction: column; align-items: center; }
+  .cr03-admin .image img,
+  .cr03-admin .inrep { width: 17.5rem; border-radius: 5px; }
+  .cr03-account .left p { font-size: 1rem; }
+  .cr03-account .pro-info { padding-left: 1rem; padding-right: 1rem; }
+  .cr03-account .pro-info > .input,
+  .cr03-account .pro-info .input-box input { width: 100%; }
+  .cr03-account .pro-info .btn { display: flex; flex-direction: column; gap: 0.75rem; text-align: center; }
+  .cr03-account .prev-rep .box { flex-direction: column; align-items: center; }
+  .cr03-account .prev-rep h3 { font-size: 1.1rem !important; margin-left: 1rem !important; }
+}

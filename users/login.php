@@ -5,10 +5,11 @@
             AUMS | User Login
         </title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
 
-    <body>
+    <body class="cr03-form">
       <div class="top">
         <div class="logo">
           <a href="/aums/home.php"><img src="/aums/img/ums.png" width="60px"></a>
@@ -368,6 +369,7 @@ body .top{
   transform: scale(0.95);
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
 <script>
 const studentBox = document.querySelector('.wrapper .login-box');
 const adminBox = document.querySelector('.wrapper .admin-box');

@@ -5,7 +5,10 @@ include "config.php";
 if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['name']) && isset($_SESSION['email']) && isset($_SESSION['phoneno'])) {
 
 
-}?>
+}
+require_once __DIR__ . '/../lib/validation.php';
+$old = take_old_input();
+?>
 
 <!DOCTYPE html>
 <html>
@@ -13,10 +16,12 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
         <title>
             AUMS | Reporting
         </title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     </head>
 
-    <body>
+    <body class="cr03-form">
     <div class="top">
         <div class="logo">
           <a href="/aums/frontpage.php"><img src="/aums/img/ums.png" width="60px"></a>
@@ -32,7 +37,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
           <form action="/aums/users/reporting-check.php" method="post" enctype="multipart/form-data">
 
             <?php if (isset($_GET['error'])) { ?>
-     		      <p class="error"><?php echo $_GET['error']; ?></p>
+     		      <p class="error"><?php echo htmlspecialchars($_GET['error']); ?></p>
      	      <?php } ?>
 
             <div class="userinfo">
@@ -48,7 +53,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
             </div>
             <div class="input-box" style="margin-top:1rem;">
               <label>PHONE NUMBER</label>
-              <input type="text" name="phoneno" value="<?php echo $_SESSION['phoneno']; ?>" required>
+              <input type="tel" name="phoneno" value="<?php echo htmlspecialchars($old['phoneno'] ?? $_SESSION['phoneno'] ?? ''); ?>" required maxlength="15" pattern="\+?[0-9][0-9 \-]{7,13}[0-9]" title="9 to 12 digits, for example 012-345 6789">
             </div>
             </div>
 
@@ -56,23 +61,23 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
             <div style="display:flex;padding-top:2rem;margin-bottom:1rem;">
             <div class="input-box">
               <label>LOCATION</label>
-             <input type="text" name="location" required>
+             <input type="text" name="location" value="<?php echo htmlspecialchars($old['location'] ?? ''); ?>" required maxlength="100">
             </div>
             <div class="input-box">
               <label class="">BUILDING</label>
               <select name="building" class="form-control" style="border:2px solid lightskyblue;height:1.4rem;width:10rem;text-align:center;">
-                <option value="PPST">PPST</option>
-                <option value="ANNEX">ANNEX</option>
+                <option value="PPST"<?php echo ($old['building'] ?? '') === 'PPST' ? ' selected' : ''; ?>>PPST</option>
+                <option value="ANNEX"<?php echo ($old['building'] ?? '') === 'ANNEX' ? ' selected' : ''; ?>>ANNEX</option>
               </select> 
             </div>
             </div>
-            <div class="input-box" style="matgin-top:1rem;">
+            <div class="input-box" style="margin-top:1rem;">
             <label>DETAILS</label><br>
-               <textarea name="details" cols="64" rows="3" style="padding-left:0.5rem;margin-bottom:1rem;border:2px solid lightskyblue;font-size:1.2rem;"></textarea>
+               <textarea name="details" cols="64" rows="3" required maxlength="1000" style="padding-left:0.5rem;margin-bottom:1rem;border:2px solid lightskyblue;font-size:1.2rem;"><?php echo htmlspecialchars($old['details'] ?? ''); ?></textarea>
             </div>
             <div class="input-box">
             <label>RELATED DOCUMENT (picture of damaged)</label>
-               <input type="file" name="imagereport" accept=".jpg, .jpeg, .png" style="border:2px solid dodgerblue;height:1.5rem;font-size:14px;width:19rem;">
+               <input type="file" name="imagereport" accept="image/jpeg,image/png" style="border:2px solid dodgerblue;height:1.5rem;font-size:14px;width:19rem;">
             </div>
             <div class="btn">
             <button type="submit" name="submit" class="btn">Submit</button>
@@ -177,4 +182,6 @@ button{
   font-size: 1.1rem;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
+<script src="/aums/js/form-validation.js"></script>
 </html>

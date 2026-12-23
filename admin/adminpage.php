@@ -11,6 +11,7 @@ include "linechart.php";
             AUMS | Admin Dashboard
         </title>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
         <script src="/aums/linechart/highcharts.js"></script>
@@ -50,7 +51,7 @@ include "linechart.php";
         </script>
 
     </head>
-<body>
+<body class="cr03-admin">
     <div class=left>
         <h2>ADMIN</h2>
         <li style="background:aliceblue;border-bottom:3px solid lightskyblue;border-left:3px solid lightskyblue;border-top:3px solid lightskyblue;border-right:3px solid transparent;"><a href="#">Dashboard</a></li>
@@ -368,6 +369,7 @@ body{
     border-radius:20px;
 }
 </style>
+<link rel="stylesheet" href="/aums/css/responsive.css">
 <?php
 
 $sql="SELECT * FROM linechart";

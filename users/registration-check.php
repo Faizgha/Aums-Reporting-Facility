@@ -5,73 +5,49 @@ include "config.php";
 if (isset($_POST['name']) && isset($_POST['email'])
     && isset($_POST['phoneno']) && isset($_POST['password']) && isset($_POST['confirmpassword'])) {
 
-	function validate($data){
-       $data = trim($data);
-	   $data = stripslashes($data);
-	   $data = htmlspecialchars($data);
-	   return $data;
+	require_once __DIR__ . '/../lib/validation.php';
+
+	$form = '/aums/users/registration.php';
+	$name = post_text('name');
+	$email = post_text('email');
+	$phoneno = post_text('phoneno');
+	$pass = post_text('password');
+	$confirmpass = post_text('confirmpassword');
+
+	// shown again if the form is rejected (the passwords are never kept)
+	$old = ['name' => $name, 'email' => $email, 'phoneno' => $phoneno];
+
+	$error = check_name($name)
+		?? check_email($email)
+		?? check_phone($phoneno)
+		?? check_password($pass, $confirmpass);
+	if ($error !== null) {
+		back_with_error($form, $error, $old);
 	}
 
-	$name = validate($_POST['name']);
-    $email = validate($_POST['email']);
-    $phoneno = validate($_POST['phoneno']);
-	$pass = validate($_POST['password']);
-	$confirmpass = validate($_POST['confirmpassword']);
-
-	$user_data = 'name='. $name. '&email='. $email. '&phoneno='. $phoneno '&password='. $pass '&confirmpassword='. $confirmpass;
-
-
-	if (empty($userid)) {
-		header("Location: /aums/users/registration.php?error=USER ID IS REQUIRED&$user_data");
-	    exit();
-    }else if(empty($name)){
-        header("Location: /aums/users/registration.php?error=NAME IS REQUIRED&$user_data");
-	    exit();
-    }else if(empty($email)){
-        header("Location: /aums/users/registration.php?error=EMAIL IS REQUIRED&$user_data");
-	    exit();
-    }else if(empty($phoneno)){
-        header("Location: /aums/users/registration.php?error=PHONE NUMBER IS REQUIRED&$user_data");
-	    exit();
-	}else if(empty($pass)){
-        header("Location: /aums/users/registration.php?error=PASSWORD IS REQUIRED&$user_data");
-	    exit();
-	}
-	else if(empty($confirmpass)){
-        header("Location: /aums/users/registration.php?error=CONFIRM PASSWORD IS REQUIRED&$user_data");
-	    exit();
+	$stmt = mysqli_prepare($con, "SELECT id FROM users WHERE email = ?");
+	mysqli_stmt_bind_param($stmt, 's', $email);
+	mysqli_stmt_execute($stmt);
+	mysqli_stmt_store_result($stmt);
+	if (mysqli_stmt_num_rows($stmt) > 0) {
+		back_with_error($form, 'THIS EMAIL ALREADY EXISTS', $old);
 	}
 
-	else if($pass !== $confirmpass){
-        header("Location: /aums/users/registration.php?error=THE CONFIRMATION PASSWORD DOESN'T MATCH&$user_data");
-	    exit();
+	// must match how login-check.php prepares the password before md5()
+	$hash = md5(htmlspecialchars(stripslashes($pass)));
+	$name = clean_text($name);
+	date_default_timezone_set('Asia/Kuching');
+	$date = date('H:i:s d-m-Y');
+
+	// the form has no user ID; students add it later in "Update Profile"
+	$stmt = mysqli_prepare($con, "INSERT INTO users(userid,name,email,phoneno,password,userimage,regdate,lastprofileupdate) VALUES('', ?, ?, ?, ?, 'profile.jpg', ?, '')");
+	mysqli_stmt_bind_param($stmt, 'sssss', $name, $email, $phoneno, $hash, $date);
+	if (mysqli_stmt_execute($stmt)) {
+		header("Location: /aums/users/success-registration.php?success=YOUR ACCOUNT HAS BEEN CREATED");
+		exit();
 	}
+	back_with_error($form, 'UNKNOWN ERROR OCCURRED', $old);
 
-	else{
-
-        $pass = md5($pass);
-
-	    $sql = "SELECT * FROM users WHERE email='$email' ";
-		$result = mysqli_query($con, $sql);
-
-		if (mysqli_num_rows($result) > 0) {
-			header("Location: /aums/users/registration.php?error=THIS EMAIL ALREADY EXIST&$user_data");
-	        exit();
-		}else {
-			date_default_timezone_set('Asia/Kuching');
-			$date = date('H:i:s d-m-Y');
-           	$sql2 = "INSERT INTO users(name,email,phoneno,password,regdate) VALUES('$name', '$email', '$phoneno', '$pass', '$date')";
-           	$result2 = mysqli_query($con, $sql2);
-           	if ($result2) {
-           	 	header("Location: /aums/users/success-registration.php?success=YOUR ACCOUNT HAS BEEN CREATED");
-	         	exit();
-           	}else {
-	           	header("Location: /aums/users/registration.php?error=UNKNOWN ERROR OCCURRED&$user_data");
-		        exit();
-           	}
-		}
-	}
-	
 }else{
 	header("Location: /aums/users/registration.php");
 	exit();
