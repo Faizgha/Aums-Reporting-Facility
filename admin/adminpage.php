@@ -1,7 +1,7 @@
 <?php 
-include "config.php";
-include "status.php";
-include "linechart.php";
+include __DIR__ . '/../config.php';
+include __DIR__ . '/../users/status.php';
+include __DIR__ . '/../linechart/linechart.php';
 ?>
 
 <!DOCTYPE html>

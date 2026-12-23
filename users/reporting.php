@@ -1,6 +1,6 @@
 <?php 
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 
 if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['name']) && isset($_SESSION['email']) && isset($_SESSION['phoneno'])) {
 

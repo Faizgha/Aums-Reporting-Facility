@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 if(isset($_GET['update'])){
 $reportid=(int) $_GET['update'];
 $sql="SELECT * FROM report WHERE reportid=$reportid";

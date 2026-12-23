@@ -1,8 +1,8 @@
 <?php
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 include "status.php";
-include "linechart.php";
+include __DIR__ . '/../linechart/linechart.php';
 
 $ppst=mysqli_query($con, "UPDATE building SET totals = (SELECT COUNT(building) FROM report WHERE building = 'PPST') WHERE building = 'PPST'");
 $annex=mysqli_query($con, "UPDATE building SET totals = (SELECT COUNT(building) FROM report WHERE building = 'ANNEX') WHERE building = 'ANNEX'");

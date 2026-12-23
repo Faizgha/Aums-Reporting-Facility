@@ -1,5 +1,5 @@
 <?php 
-include "config.php";
+include __DIR__ . '/../config.php';
 
 date_default_timezone_set('Asia/Kuching');
 $date = date('Y-m-d H:i:s');

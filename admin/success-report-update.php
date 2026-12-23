@@ -1,6 +1,7 @@
 <?php 
 session_start();
-include "config.php";
+
+include __DIR__ . '/../config.php';
 require_once __DIR__ . "/../lib/status-history.php";
 
 if (isset($_POST['submit']) && isset($_SESSION['reportid'])) {

@@ -1,8 +1,12 @@
 <?php
 session_start();
 error_reporting(0);
+<<<<<<< HEAD
+include __DIR__ . '/../config.php';
+=======
 include "config.php";
 require_once __DIR__ . "/../lib/status-history.php";
+>>>>>>> origin/main
 
 if(isset($_POST['submit'])) {
     require_once __DIR__ . '/../lib/validation.php';

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 
 if (isset($_SESSION['login']) && isset($_SESSION['name'])) {
 
@@ -120,7 +120,7 @@ CallBtn.addEventListener('click', ()=> {
 });
 </script>
 <?php
-include 'config.php';
+include __DIR__ . '/../config.php';
 if(isset($_POST['submit'])){
   $name=$_POST['name'];
   $email=$_POST['email'];

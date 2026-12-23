@@ -1,6 +1,6 @@
 <?php 
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 $_SESSION['login']=="";
 date_default_timezone_set('Asia/Kuching');
 $date = date('H:i:s d-m-Y');

@@ -1,6 +1,6 @@
 <?php 
 session_start();
-include "config.php";
+include __DIR__ . '/../config.php';
 $_SESSION['login']=="";
 session_unset();
 session_destroy();
