@@ -80,6 +80,23 @@ include __DIR__ . '/../config.php';
 ?>
         </tbody>
     </table> 
+<?php
+// CR-02: status history of the selected report
+if (isset($_GET['update'])) {
+    require_once __DIR__ . "/../lib/status-history.php";
+    $history = get_status_history($con, (int) $_GET['update']);
+    echo '<h3 style="font-family:Arial,Helvetica,sans-serif;">Status history</h3>';
+    if ($history === null) {
+        echo '<p style="font-family:Arial,Helvetica,sans-serif;">History is not available. Run migrations/v1_to_v2.sql first.</p>';
+    } else {
+        echo '<table><thead><tr><th style="width:12rem;">Date and time</th><th style="width:12rem;">From</th><th style="width:12rem;">To</th><th style="width:10rem;">Changed by</th></tr></thead><tbody>';
+        foreach ($history as $h) {
+            echo '<tr><td>'.htmlspecialchars($h['changed_at']).'</td><td>'.htmlspecialchars($h['old_status'] === null ? '-' : $h['old_status']).'</td><td>'.htmlspecialchars($h['new_status']).'</td><td>'.htmlspecialchars($h['changed_by']).'</td></tr>';
+        }
+        echo '</tbody></table>';
+    }
+}
+?>
         </div>
     </div>
 </body>

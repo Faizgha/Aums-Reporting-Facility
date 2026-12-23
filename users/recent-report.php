@@ -60,7 +60,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
                 <th style="width:15rem;">Image</th>
                 <th style="width:15rem;">Details</th>
                 <th style="width:10rem;">Status</th>
-                <th style="width:13rem;"></th>
+                <th style="width:20rem;"></th>
             </tr>
         </thead>
         <tbody>
@@ -93,6 +93,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['userid']) && isset($_SESSION['
             echo '<button class="button" disabled><a href="#" style="background:rgba(135,206,250,0.6);">Update</a></button>';
             echo '<button class="button" disabled><a href="#" style="background:rgba(255,80,80,0.6);">Delete</a></button>';
           }
+          echo '<button class="button"><a href="/aums/users/status-history.php?reportid='.$reportid.'" style="background:#4caf7d;">History</a></button>';
           ?>
           </td>
           </tr>

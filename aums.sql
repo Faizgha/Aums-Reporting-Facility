@@ -168,6 +168,21 @@ INSERT INTO `status` (`id`, `status`, `totals`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `status_history` (added in v2.0, CR-02)
+--
+
+CREATE TABLE `status_history` (
+  `history_id` int(11) NOT NULL,
+  `reportid` int(11) NOT NULL,
+  `old_status` varchar(255) DEFAULT NULL,
+  `new_status` varchar(255) NOT NULL,
+  `changed_by` varchar(50) NOT NULL,
+  `changed_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `userlog`
 --
 
@@ -253,6 +268,13 @@ ALTER TABLE `status`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `status_history`
+--
+ALTER TABLE `status_history`
+  ADD PRIMARY KEY (`history_id`),
+  ADD KEY `idx_status_history_report` (`reportid`);
+
+--
 -- Indexes for table `userlog`
 --
 ALTER TABLE `userlog`
@@ -299,6 +321,12 @@ ALTER TABLE `status`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
+-- AUTO_INCREMENT for table `status_history`
+--
+ALTER TABLE `status_history`
+  MODIFY `history_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `userlog`
 --
 ALTER TABLE `userlog`
@@ -309,6 +337,16 @@ ALTER TABLE `userlog`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `status_history`
+--
+ALTER TABLE `status_history`
+  ADD CONSTRAINT `fk_status_history_report` FOREIGN KEY (`reportid`) REFERENCES `report` (`reportid`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

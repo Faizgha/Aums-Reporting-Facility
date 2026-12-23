@@ -23,6 +23,7 @@ The system was first built in 2023 by Ahmad Faiz and Ervin. It is now the baseli
 - Reset a forgotten password
 - Submit a report with phone number, location, building, details and an optional photo
 - View recent reports, and update or delete them
+- View the status history of each of their reports (new in v2.0)
 - View and update the profile
 - Change the password
 
@@ -31,12 +32,17 @@ The system was first built in 2023 by Ahmad Faiz and Ervin. It is now the baseli
 - Log in with an admin ID
 - View a dashboard with report counts by status, charts and recent reports
 - Set each report to *not processed yet*, *being processed*, *fixed* or *cancelled*
+- See who changed the status of a report and when (status history, new in v2.0)
 - Update the admin profile
 - Add another administrator
 
 > **Known issue:** Student registration does not work in this version (`users/registration-check.php` has a syntax error). Use a test account below.
 >
 > This is a learning project and is not secure enough for production use. Run it locally only.
+
+## Changes in v2.0
+
+- CR-02: status history for every report, with a database upgrade script (`migrations/v1_to_v2.sql`)
 
 ## Getting Started
 
@@ -82,6 +88,14 @@ PHP needs no compilation step. Run the project on a local server.
 5. Open `http://localhost/aums/home.php`.
 
 If logging in shows `Field 'userid' doesn't have a default value`, run `SET GLOBAL sql_mode='NO_ENGINE_SUBSTITUTION';` in the phpMyAdmin **SQL** tab.
+
+### Upgrading an existing v1.0 database to v2.0
+
+Skip this if you import the current `aums.sql`, it already contains v2.0.
+
+1. Back up the database first (phpMyAdmin: **Export**).
+2. In phpMyAdmin select the `aums` database, open the **SQL** tab and run `migrations/v1_to_v2.sql`. It adds the `status_history` table and one baseline row per existing report.
+3. To go back to v1.0, run `migrations/v2_to_v1_rollback.sql`. This deletes the status history.
 
 ## Acknowledgement
 
